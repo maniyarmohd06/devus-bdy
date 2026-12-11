@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENHYPEN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --enh-amber: #ffb703;
+      --enh-teal: #2ec4b6;
+      --enh-midnight: #090d1a;
+      --enh-slate: #12192e;
+      --enh-cream: #f8f7f2;
+      --enh-ink: #101626;
+      --enh-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--enh-cream);
+      color: var(--enh-ink);
+    }
+
+    /* 1. BLAST-DOOR INTRO CURTAIN */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      flex: 1;
+      background: var(--enh-midnight);
+      transition: transform 0.9s cubic-bezier(0.86, 0, 0.07, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .curtain-top {
+      border-bottom: 2px solid var(--enh-amber);
+      align-items: flex-end;
+      padding-bottom: 10px;
+    }
+
+    .curtain-bottom {
+      border-top: 2px solid var(--enh-teal);
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+
+    .curtain-text {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--enh-cream);
+      letter-spacing: 12px;
+      animation: pulseFlash 0.4s infinite alternate;
+    }
+
+    .curtain-bottom .curtain-text {
+      color: var(--enh-amber);
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      letter-spacing: 8px;
+    }
+
+    body.loaded .curtain-top {
+      transform: translateY(-100%);
+    }
+
+    body.loaded .curtain-bottom {
+      transform: translateY(100%);
+    }
+
+    @keyframes pulseFlash {
+      0% { opacity: 0.45; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* 2. INTERACTIVE HERO STAGE */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--enh-midnight);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--enh-cream);
+      user-select: none;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -40px;
+      background-image: url("https://media.assettype.com/gulfnews%2F2025-12-23%2Fzwile8c0%2Fenhypen.webp");
+      background-size: cover;
+      background-position: center top;
+      filter: contrast(1.12) brightness(0.58) saturate(1.15);
+      transform: scale(1.06);
+      transition: transform 0.15s ease-out;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(46, 196, 182, 0.12) 0%, rgba(9, 13, 26, 0.88) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(9, 13, 26, 0.16) 0px,
+          rgba(9, 13, 26, 0.16) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: rgba(255, 183, 3, 0.65);
+      border-style: solid;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hud-tl { top: 30px; left: 30px; border-width: 3px 0 0 3px; }
+    .hud-tr { top: 30px; right: 30px; border-width: 3px 3px 0 0; }
+    .hud-bl { bottom: 30px; left: 30px; border-width: 0 0 3px 3px; }
+    .hud-br { bottom: 30px; right: 30px; border-width: 0 3px 3px 0; }
+
+    .hud-tag {
+      position: absolute;
+      top: 34px;
+      left: 85px;
+      z-index: 3;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 4px;
+      font-size: 1rem;
+      color: var(--enh-teal);
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s ease-out;
+    }
+
+    .glitch-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(5rem, 15vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: 8px;
+      position: relative;
+      color: var(--enh-cream);
+      text-transform: uppercase;
+      cursor: crosshair;
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+    }
+
+    .glitch-title::before {
+      color: var(--enh-amber);
+      z-index: -1;
+      animation: glitch-anim-1 3s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      color: var(--enh-teal);
+      z-index: -2;
+      animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+    }
+
+    .glitch-title:hover::before {
+      animation: glitch-anim-1 0.3s infinite linear alternate-reverse;
+    }
+
+    .glitch-title:hover::after {
+      animation: glitch-anim-2 0.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 90% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      92% { clip-path: inset(20% 0 50% 0); transform: translate(-6px, 2px); }
+      94% { clip-path: inset(60% 0 10% 0); transform: translate(6px, -2px); }
+      96% { clip-path: inset(40% 0 30% 0); transform: translate(-4px, 0); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 88% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      90% { clip-path: inset(10% 0 70% 0); transform: translate(6px, -2px); }
+      93% { clip-path: inset(50% 0 20% 0); transform: translate(-6px, 2px); }
+      97% { clip-path: inset(80% 0 5% 0); transform: translate(4px, 0); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+
+    .hero-korean {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: 14px;
+      margin-top: 10px;
+      color: #dce4f5;
+      font-weight: bold;
+    }
+
+    .step-out-btn {
+      margin-top: 40px;
+      padding: 14px 38px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: var(--enh-cream);
+      background: transparent;
+      border: 2px solid var(--enh-amber);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+
+    .step-out-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--enh-amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: -1;
+    }
+
+    .step-out-btn:hover {
+      color: var(--enh-midnight);
+      box-shadow: 0 0 25px rgba(255, 183, 3, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .step-out-btn:hover::before {
+      transform: scaleX(1);
+    }
+
+    .equalizer {
+      position: absolute;
+      bottom: 35px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 30px;
+    }
+
+    .equalizer span {
+      display: block;
+      width: 4px;
+      background: var(--enh-teal);
+      animation: eqBounce 1s ease-in-out infinite;
+    }
+
+    .equalizer span:nth-child(even) {
+      background: var(--enh-amber);
+    }
+
+    .equalizer span:nth-child(1) { height: 12px; animation-delay: 0.1s; }
+    .equalizer span:nth-child(2) { height: 26px; animation-delay: 0.3s; }
+    .equalizer span:nth-child(3) { height: 18px; animation-delay: 0.5s; }
+    .equalizer span:nth-child(4) { height: 30px; animation-delay: 0.2s; }
+    .equalizer span:nth-child(5) { height: 14px; animation-delay: 0.4s; }
+    .equalizer span:nth-child(6) { height: 24px; animation-delay: 0.15s; }
+    .equalizer span:nth-child(7) { height: 10px; animation-delay: 0.35s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* SHARED SECTION HEADERS */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--enh-slate);
+      padding-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--enh-teal);
+      letter-spacing: 3px;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--enh-midnight);
+    }
+
+    /* SECCIÓN DE INFO */
+    .contenido {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding: 64px 40px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .video {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .video iframe {
+      width: 100%;
+      height: 315px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(9, 13, 26, 0.12);
+    }
+
+    .texto {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .texto h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+      color: var(--enh-midnight);
+    }
+
+    .texto p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      color: #2b344b;
+    }
+
+    /* DISCOGRAFÍA UPGRADE */
+    .discografia {
+      padding: 64px 40px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 8px 18px;
+      border: 1.5px solid var(--enh-slate);
+      background: transparent;
+      color: var(--enh-slate);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--enh-midnight);
+      color: var(--enh-cream);
+      border-color: var(--enh-midnight);
+    }
+
+    .filter-btn.active {
+      box-shadow: inset 0 -3px 0 var(--enh-amber);
+    }
+
+    .album-spotlight {
+      background: linear-gradient(120deg, var(--enh-midnight) 0%, var(--enh-slate) 100%);
+      color: var(--enh-cream);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-left: 5px solid var(--enh-amber);
+    }
+
+    .spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .spotlight-cover {
+      width: 88px;
+      height: 88px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--enh-border);
+      background: var(--enh-midnight);
+    }
+
+    .spotlight-era {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--enh-teal);
+      letter-spacing: 2.5px;
+      font-size: 0.95rem;
+    }
+
+    .spotlight-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      margin: 2px 0 6px;
+    }
+
+    .spotlight-hint {
+      font-size: 0.88rem;
+      color: #c2cce0;
+    }
+
+    .albums {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 20px;
+    }
+
+    .album-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #dde3f0;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(9, 13, 26, 0.12);
+      border-color: var(--enh-teal);
+    }
+
+    .album-card.selected {
+      border-color: var(--enh-amber);
+      box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.3);
+    }
+
+    .album-card.hidden-era {
+      display: none;
+    }
+
+    .album-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px;
+      aspect-ratio: 1 / 1;
+      background: #0d1324;
+    }
+
+    .album-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .album-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .album-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(9, 13, 26, 0.85);
+      color: var(--enh-amber);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .album-meta {
+      margin-top: 10px;
+    }
+
+    .album-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--enh-midnight);
+      line-height: 1.15;
+    }
+
+    /* MEMBERS UPGRADE */
+    .members {
+      padding: 64px 40px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .member-dossier {
+      background: linear-gradient(135deg, var(--enh-midnight) 0%, var(--enh-slate) 100%);
+      color: var(--enh-cream);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid var(--enh-border);
+    }
+
+    .dossier-avatar {
+      width: 110px;
+      height: 135px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 2px solid var(--enh-amber);
+      background: var(--enh-midnight);
+    }
+
+    .dossier-num {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--enh-amber);
+      letter-spacing: 3px;
+      font-size: 1rem;
+    }
+
+    .dossier-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      margin: 2px 0 8px;
+    }
+
+    .dossier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dossier-pill {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(46, 196, 182, 0.16);
+      color: #bdf7f1;
+    }
+
+    .dossier-quote {
+      font-size: 0.95rem;
+      color: #cbd5ea;
+      line-height: 1.5;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .member-card {
+      background: var(--enh-slate);
+      color: var(--enh-cream);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .member-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--enh-teal);
+      box-shadow: 0 14px 28px rgba(9, 13, 26, 0.2);
+    }
+
+    .member-card.active-member {
+      border-color: var(--enh-amber);
+      box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.35);
+    }
+
+    .member-photo-box {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: #090d1a;
+    }
+
+    .member-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .member-card:hover .member-photo-box img {
+      transform: scale(1.05);
+    }
+
+    .member-index {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      background: rgba(9, 13, 26, 0.84);
+      color: var(--enh-amber);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .member-info {
+      padding: 14px 16px;
+    }
+
+    .member-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 1.5px;
+      line-height: 1;
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      color: #b7c3da;
+      margin-top: 4px;
+    }
+
+    /* NEXT PAGE CTA AT THE END */
+    .next-page-wrap {
+      max-width: 1140px;
+      margin: 48px auto 0;
+      padding: 0 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .next-page-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 4px;
+      padding: 16px 44px;
+      background: var(--enh-midnight);
+      color: var(--enh-cream);
+      border: 2px solid var(--enh-amber);
+      border-radius: 6px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .next-page-btn:hover {
+      background: var(--enh-amber);
+      color: var(--enh-midnight);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(255, 183, 3, 0.35);
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 48px;
+      padding: 40px;
+      background: var(--enh-midnight);
+      color: var(--enh-cream);
+      text-align: center;
+      border-top: 3px solid var(--enh-amber);
+    }
+
+    .footer p {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 24px;
+    }
+
+    .red {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--enh-cream);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .red:hover {
+      transform: scale(1.1);
+      opacity: 0.85;
+    }
+
+    .red img {
+      width: 32px;
+      height: 32px;
+      filter: brightness(0) invert(1);
+    }
+
+    .red span {
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem !important;
+      color: #9ba7c2;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 720px) {
+      .member-dossier {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .dossier-avatar {
+        margin: 0 auto;
+      }
+
+      .dossier-tags {
+        justify-content: center;
+      }
+
+      .contenido,
+      .discografia,
+      .members,
+      .next-page-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BLAST-DOOR INTRO CURTAIN -->
+  <div class="intro-curtain" id="introCurtain">
+    <div class="curtain-panel curtain-top">
+      <div class="curtain-text" id="curtainWord">엔하이픈</div>
+    </div>
+    <div class="curtain-panel curtain-bottom">
+      <div class="curtain-text">CONNECT TO ENGENE</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="heroStage">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- HUD Frame -->
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+    <div class="hud-tag">REC // BELIFT LAB 1130</div>
+
+    <!-- Centerpiece -->
+    <div class="hero-center" id="heroContent">
+      <h1 class="glitch-title" data-text="ENHYPEN">ENHYPEN</h1>
+      <p class="hero-korean">엔하이픈</p>
+      <button class="step-out-btn" id="stepOutBtn">STEP IN &rarr;</button>
+    </div>
+
+    <!-- Live Equalizer -->
+    <div class="equalizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- INFO -->
+  <section class="contenido" id="about">
+    <div class="video">
+     
+  </section>
+
+  <!-- DISCOGRAFÍA -->
+  <section class="discografia" id="discography">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">SOUND ARCHIVE // CATALOG</div>
+        <h2 class="section-title">Discography</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter discography by era">
+        <button class="filter-btn active" data-filter="all">ALL RELEASES</button>
+        <button class="filter-btn" data-filter="recent">THE SIN &amp; MODERN</button>
+        <button class="filter-btn" data-filter="early">BORDER, DIMENSION &amp; EARLY</button>
+      </div>
+    </div>
+
+    <!-- Interactive Release Spotlight -->
+    <div class="album-spotlight" id="albumSpotlight">
+      <div class="spotlight-left">
+        <img src="http://polydor.co.uk/cdn/shop/files/ENHYPEN_-_THE_SIN_PARALLEL_WORLD_DREAM_ver._placeholder.jpg?v=1793703066" alt="THE SIN : PARALLEL WORLD" class="spotlight-cover" id="spotlightCover">
+        <div>
+          <div class="spotlight-era" id="spotlightEra">SELECTED RELEASE // THE SIN &amp; MODERN</div>
+          <div class="spotlight-name" id="spotlightName">THE SIN : PARALLEL WORLD</div>
+          <p class="spotlight-hint" id="spotlightHint">Click any release card below to preview it here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="albums" id="albumsGrid">
+      <div class="album-card selected" data-era="recent" data-title="THE SIN : PARALLEL WORLD" data-img="http://polydor.co.uk/cdn/shop/files/ENHYPEN_-_THE_SIN_PARALLEL_WORLD_DREAM_ver._placeholder.jpg?v=1793703066" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="http://polydor.co.uk/cdn/shop/files/ENHYPEN_-_THE_SIN_PARALLEL_WORLD_DREAM_ver._placeholder.jpg?v=1793703066" alt="THE SIN : PARALLEL WORLD">
+          <span class="album-badge">2026</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">THE SIN : PARALLEL WORLD</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="THE SIN : BLISS" data-img="http://shop.enhypen-official.us/cdn/shop/files/EN_M08_Packshot_____TAKE1_3e456a75-1443-441f-a956-8d286ef67f5a.jpg?v=1783632846" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="http://shop.enhypen-official.us/cdn/shop/files/EN_M08_Packshot_____TAKE1_3e456a75-1443-441f-a956-8d286ef67f5a.jpg?v=1783632846" alt="THE SIN : BLISS">
+          <span class="album-badge">8TH MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">THE SIN : BLISS</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="THE SIN : VANISH" data-img="http://shop.enhypen-official.us/cdn/shop/files/EN_M07_Packshot_Thumb_STORM-2_799ed7db-41d6-4cf5-a1f9-8fbcc23ef46a.jpg?v=1765400917" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="http://shop.enhypen-official.us/cdn/shop/files/EN_M07_Packshot_Thumb_STORM-2_799ed7db-41d6-4cf5-a1f9-8fbcc23ef46a.jpg?v=1765400917" alt="THE SIN : VANISH">
+          <span class="album-badge">7TH MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">THE SIN : VANISH</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="DESIRE : UNLEASH" data-img="http://shop.enhypen-official.us/cdn/shop/files/EN-M06_Packshot_ENGENE_0417.jpg?v=1747965635" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="http://shop.enhypen-official.us/cdn/shop/files/EN-M06_Packshot_ENGENE_0417.jpg?v=1747965635" alt="DESIRE : UNLEASH">
+          <span class="album-badge">MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">DESIRE : UNLEASH</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="ROMANCE : UNTOLD -daydream-" data-img="https://shop.enhypen-official.us/cdn/shop/files/DigitalCoverr_D2C_2.jpg?v=1731555961&width=3000" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="https://shop.enhypen-official.us/cdn/shop/files/DigitalCoverr_D2C_2.jpg?v=1731555961&width=3000" alt="ROMANCE : UNTOLD -daydream-">
+          <span class="album-badge">REPACKAGE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">ROMANCE : UNTOLD -daydream-</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="ROMANCE : UNTOLD" data-img="https://linkstorage.linkfire.com/medialinks/images/5d3c49e6-ff8a-4b43-be7c-3773536acda2/artwork-440x440.jpg" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="https://linkstorage.linkfire.com/medialinks/images/5d3c49e6-ff8a-4b43-be7c-3773536acda2/artwork-440x440.jpg" alt="ROMANCE : UNTOLD">
+          <span class="album-badge">STUDIO</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">ROMANCE : UNTOLD</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="ORANGE BLOOD" data-img="http://shop.enhypen-official.us/cdn/shop/files/ENHYPEN_1004_ORANGEBLOOD_Standard_Ksana_44dc3570-a762-44c4-9e0b-33559ccbef86.jpg?v=1697420448" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="http://shop.enhypen-official.us/cdn/shop/files/ENHYPEN_1004_ORANGEBLOOD_Standard_Ksana_44dc3570-a762-44c4-9e0b-33559ccbef86.jpg?v=1697420448" alt="ORANGE BLOOD">
+          <span class="album-badge">MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">ORANGE BLOOD</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="DARK BLOOD" data-img="https://looddl.ch/8283-large_default/enhypen-4th-mini-album-dark-blood-ver-random-audio-cd-.jpg" data-era-label="THE SIN &amp; MODERN">
+        <div class="album-img-wrap">
+          <img src="https://looddl.ch/8283-large_default/enhypen-4th-mini-album-dark-blood-ver-random-audio-cd-.jpg" alt="DARK BLOOD">
+          <span class="album-badge">MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">DARK BLOOD</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="early" data-title="MANIFESTO : DAY 1" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/e9172f89-0cf8-405f-bb91-6bf686d4ddf8/manifesto.jpeg" data-era-label="BORDER, DIMENSION &amp; EARLY">
+        <div class="album-img-wrap">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/e9172f89-0cf8-405f-bb91-6bf686d4ddf8/manifesto.jpeg" alt="MANIFESTO : DAY 1">
+          <span class="album-badge">MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">MANIFESTO : DAY 1</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="early" data-title="DIMENSION : ANSWER" data-img="https://kpopreviewed.com/wp-content/uploads/2022/02/enhypen-dimensiondillemmaanswer-21.jpg?w=640" data-era-label="BORDER, DIMENSION &amp; EARLY">
+        <div class="album-img-wrap">
+          <img src="https://kpopreviewed.com/wp-content/uploads/2022/02/enhypen-dimensiondillemmaanswer-21.jpg?w=640" alt="DIMENSION : ANSWER">
+          <span class="album-badge">REPACKAGE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">DIMENSION : ANSWER</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="early" data-title="DIMENSION : DILEMMA" data-img="https://static.wikia.nocookie.net/enhypen/images/7/71/DIMENSION_DILEMMA_scylla.png/revision/latest?cb=20220101010102" data-era-label="BORDER, DIMENSION &amp; EARLY">
+        <div class="album-img-wrap">
+          <img src="https://static.wikia.nocookie.net/enhypen/images/7/71/DIMENSION_DILEMMA_scylla.png/revision/latest?cb=20220101010102" alt="DIMENSION : DILEMMA">
+          <span class="album-badge">STUDIO</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">DIMENSION : DILEMMA</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="early" data-title="BORDER : CARNIVAL" data-img="https://shop.enhypen-official.us/cdn/shop/files/updated_aaa8ba9c-6563-42be-9449-7f04472cc926.png?v=1691777117&width=1000" data-era-label="BORDER, DIMENSION &amp; EARLY">
+        <div class="album-img-wrap">
+          <img src="https://shop.enhypen-official.us/cdn/shop/files/updated_aaa8ba9c-6563-42be-9449-7f04472cc926.png?v=1691777117&width=1000" alt="BORDER : CARNIVAL">
+          <span class="album-badge">MINI</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">BORDER : CARNIVAL</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="early" data-title="BORDER : DAY ONE" data-img="https://www.ktown4u.com/goods_files/SH0164/goods_images/000049/GD00048824.default.1.jpg" data-era-label="BORDER, DIMENSION &amp; EARLY">
+        <div class="album-img-wrap">
+          <img src="https://www.ktown4u.com/goods_files/SH0164/goods_images/000049/GD00048824.default.1.jpg" alt="BORDER : DAY ONE">
+          <span class="album-badge">DEBUT</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">BORDER : DAY ONE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="members" id="members">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">LINEUP // 6 ACTIVE + 1 FORMER</div>
+        <h2 class="section-title">Members</h2>
+      </div>
+    </div>
+
+    <!-- Interactive Member Dossier -->
+    <div class="member-dossier" id="memberDossier">
+      <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/b753f628-6321-45fa-bf37-25e81cc384fd/weverse_3-336468672.jpeg" alt="Jungwon" class="dossier-avatar" id="dossierAvatar">
+      <div>
+        <div class="dossier-num" id="dossierNum">MEMBER // 01</div>
+        <div class="dossier-name" id="dossierName">Jungwon</div>
+        <div class="dossier-tags">
+          <span class="dossier-pill" id="dossierRole">Leader</span>
+          <span class="dossier-pill" id="dossierUnit">Vocal · Dance</span>
+        </div>
+        <p class="dossier-quote" id="dossierQuote">Select any member card below to switch their dossier preview.</p>
+      </div>
+    </div>
+
+    <div class="members-grid" id="membersGrid">
+      <div class="member-card active-member" data-num="01" data-name="Jungwon" data-role="Leader" data-unit="Vocal · Dance" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/b753f628-6321-45fa-bf37-25e81cc384fd/weverse_3-336468672.jpeg" data-quote="ENHYPEN's leader known for sharp footwork, clear vocals, and calm leadership on and off stage.">
+        <div class="member-photo-box">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/b753f628-6321-45fa-bf37-25e81cc384fd/weverse_3-336468672.jpeg" alt="Jungwon">
+          <span class="member-index">01</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Jungwon</div>
+          <div class="member-role">Leader</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="02" data-name="Jay" data-role="Vocal · Rap · Dance" data-unit="Performance &amp; Guitar" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/ab088117-5126-4bdc-9c6d-448d5c9709c8/weverse_1-306030086.jpeg" data-quote="High-energy stage presence, strong rock/guitar sensibilities, and bilingual fluency.">
+        <div class="member-photo-box">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/ab088117-5126-4bdc-9c6d-448d5c9709c8/weverse_1-306030086.jpeg" alt="Jay">
+          <span class="member-index">02</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Jay</div>
+          <div class="member-role">Vocal · Rap · Dance</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="03" data-name="Jake" data-role="Vocal · Rap · Dance" data-unit="Songwriting &amp; Performance" data-img="https://cdn.shopify.com/s/files/1/0469/3927/5428/files/1ffa5fa6556f1f05a638ae9ebb079f75.jpg?v=1722848872" data-quote="Expressive vocals, charismatic delivery, and songwriting contributions across ENHYPEN releases.">
+        <div class="member-photo-box">
+          <img src="https://cdn.shopify.com/s/files/1/0469/3927/5428/files/1ffa5fa6556f1f05a638ae9ebb079f75.jpg?v=1722848872" alt="Jake">
+          <span class="member-index">03</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Jake</div>
+          <div class="member-role">Vocal · Rap · Dance</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="04" data-name="Sunghoon" data-role="Dance · Vocal" data-unit="Visual &amp; Performance" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/6ffee5b4-195d-4144-ac31-87f91ec0aad6/enhypen+bw+sin+bliss-24.JPEG" data-quote="Former competitive figure skater bringing poised grace, crisp lines, and striking visuals.">
+        <div class="member-photo-box">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/6ffee5b4-195d-4144-ac31-87f91ec0aad6/enhypen+bw+sin+bliss-24.JPEG" alt="Sunghoon">
+          <span class="member-index">04</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Sunghoon</div>
+          <div class="member-role">Dance · Vocal</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="05" data-name="Sunoo" data-role="Vocal · Dance" data-unit="Bright Tone &amp; Concept" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/aacefe48-0ab4-41eb-9104-79af47953443/enhypen+bw+sin+bliss-23.JPEG" data-quote="Warm, adaptable vocal color and expressive charm that shifts effortlessly between concepts.">
+        <div class="member-photo-box">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/aacefe48-0ab4-41eb-9104-79af47953443/enhypen+bw+sin+bliss-23.JPEG" alt="Sunoo">
+          <span class="member-index">05</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Sunoo</div>
+          <div class="member-role">Vocal · Dance</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="06" data-name="Ni-ki" data-role="Main Dancer · Maknae" data-unit="Choreography &amp; Performance" data-img="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/e68104ff-92e7-4eeb-8cfa-57149d8ed73d/enhypen+bw+sin+bliss-17.JPEG" data-quote="Powerhouse main dancer and youngest member known for fluid groove and dynamic stage command.">
+        <div class="member-photo-box">
+          <img src="https://images.squarespace-cdn.com/content/v1/62886298592584625be0e1f6/e68104ff-92e7-4eeb-8cfa-57149d8ed73d/enhypen+bw+sin+bliss-17.JPEG" alt="Ni-ki">
+          <span class="member-index">06</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Ni-ki</div>
+          <div class="member-role">Main Dancer · Maknae</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="07" data-name="Heeseung" data-role="Former Member · Solo (EVAN)" data-unit="Vocals · Songwriting" data-img="heeseung.jpg" data-quote="Original member who departed ENHYPEN in March 2026 to pursue a solo career under Belift Lab, launching his solo era as EVAN.">
+        <div class="member-photo-box">
+          <img src="sung.jpg" alt="Heeseung">
+          <span class="member-index">07</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Heeseung</div>
+          <div class="member-role">Former Member · Solo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT PAGE BUTTON -->
+  <div class="next-page-wrap">
+    <a href="quiz.html" class="next-page-btn">NEXT PAGE &rarr;</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    
+
+  <script>
+    // 1. Kinetic Intro Sequence
+    window.addEventListener("DOMContentLoaded", () => {
+      const wordEl = document.getElementById("curtainWord");
+      const sequence = ["엔하이픈", "CONNECT!", "ENHYPEN"];
+      let step = 0;
+
+      const interval = setInterval(() => {
+        step++;
+        if (step < sequence.length) {
+          wordEl.textContent = sequence[step];
+        } else {
+          clearInterval(interval);
+          setTimeout(() => {
+            document.body.classList.add("loaded");
+          }, 250);
+        }
+      }, 320);
+    });
+
+    // 2. Interactive 3D Mouse Parallax
+    const heroStage = document.getElementById("heroStage");
+    const heroBg = document.getElementById("heroBg");
+    const heroContent = document.getElementById("heroContent");
+
+    heroStage.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      heroBg.style.transform = `translate(${-x * 22}px, ${-y * 22}px) scale(1.06)`;
+      heroContent.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+    });
+
+    heroStage.addEventListener("mouseleave", () => {
+      heroBg.style.transform = "translate(0px, 0px) scale(1.06)";
+      heroContent.style.transform = "translate(0px, 0px)";
+    });
+
+    // 3. Smooth Launch into Main Content
+    document.getElementById("stepOutBtn").addEventListener("click", () => {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 4. Discography Era Filter & Spotlight
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const albumCards = document.querySelectorAll(".album-card");
+    const spotlightCover = document.getElementById("spotlightCover");
+    const spotlightEra = document.getElementById("spotlightEra");
+    const spotlightName = document.getElementById("spotlightName");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        albumCards.forEach((card) => {
+          const era = card.dataset.era;
+          const matches = filter === "all" || era === filter;
+          card.classList.toggle("hidden-era", !matches);
+        });
+      });
+    });
+
+    albumCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        albumCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        spotlightCover.src = card.dataset.img;
+        spotlightCover.alt = card.dataset.title;
+        spotlightEra.textContent = `SELECTED RELEASE // ${card.dataset.eraLabel}`;
+        spotlightName.textContent = card.dataset.title;
+      });
+    });
+
+    // 5. Member Dossier Switcher
+    const memberCards = document.querySelectorAll(".member-card");
+    const dossierAvatar = document.getElementById("dossierAvatar");
+    const dossierNum = document.getElementById("dossierNum");
+    const dossierName = document.getElementById("dossierName");
+    const dossierRole = document.getElementById("dossierRole");
+    const dossierUnit = document.getElementById("dossierUnit");
+    const dossierQuote = document.getElementById("dossierQuote");
+
+    memberCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        memberCards.forEach((c) => c.classList.remove("active-member"));
+        card.classList.add("active-member");
+
+        dossierAvatar.src = card.dataset.img;
+        dossierAvatar.alt = card.dataset.name;
+        dossierNum.textContent = `MEMBER // ${card.dataset.num}`;
+        dossierName.textContent = card.dataset.name;
+        dossierRole.textContent = card.dataset.role;
+        dossierUnit.textContent = card.dataset.unit;
+        dossierQuote.textContent = card.dataset.quote;
+      });
+    });
+  </script>
+
+</body>
+</html>

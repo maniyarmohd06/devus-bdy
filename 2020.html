@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKZ-2020 - Stray Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    .volver {
+      display: inline-block;
+      margin: 20px 40px;
+      text-decoration: none;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    .volver:hover {
+      color: black;
+    }
+
+    .album-main {
+      display: flex;
+      flex-direction: row;
+      gap: 60px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    .portada img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .portada h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.5rem;
+      margin-top: 16px;
+    }
+
+    .portada p {
+      color: #777;
+      margin-top: 6px;
+    }
+
+    .canciones {
+      flex: 1;
+    }
+
+    .canciones h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .cancion {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .cancion:hover {
+      background-color: #eee;
+      border-radius: 8px;
+    }
+
+    .cancion-numero {
+      color: #aaa;
+      font-size: 0.9rem;
+      width: 20px;
+    }
+
+    .cancion-titulo {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .letra-panel {
+      display: none;
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .letra-panel.activo {
+      display: block;
+    }
+
+    .letra-panel h3 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .spotify {
+      margin-bottom: 24px;
+    }
+
+    .info-general {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px;
+      border-top: 1px solid #ddd;
+    }
+
+    .info-general h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .info-general p {
+      line-height: 1.8;
+      color: #444;
+    }
+
+    .photobook {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px;
+      border-top: 1px solid #ddd;
+    }
+
+    .photobook h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    .fotos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .fotos-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .fotos-grid img:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .lightbox.activo {
+        display: flex;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+        max-height: 90vh;
+        border-radius: 12px;
+        box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-cerrar {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 2.5rem;
+        color: white;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    .lightbox-cerrar:hover {
+    color: #aaa;
+    }
+
+
+
+</style>
+</head>
+<body>
+
+  <a href="index.html" class="volver">← Back</a>
+
+  <div class="album-main">
+    <div class="portada">
+      <img src="imagenes/skz2020.jpg" alt="SKZ-2020">
+      <h1>SKZ-2020</h1>
+      <p>Release: 18/03/2020</p>
+    </div>
+
+    <div class="canciones">
+      <h2>Track List</h2>
+
+      <div class="cancion" onclick="mostrarCancion('cancion1')">
+        <span class="cancion-numero">01</span>
+        <span class="cancion-titulo">Hellevator</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion2')">
+        <span class="cancion-numero">02</span>
+        <span class="cancion-titulo">BEWARE</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion3')">
+        <span class="cancion-numero">03</span>
+        <span class="cancion-titulo">Spread My Wings</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion4')">
+        <span class="cancion-numero">04</span>
+        <span class="cancion-titulo">YAYAYA</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion5')">
+        <span class="cancion-numero">05</span>
+        <span class="cancion-titulo">District 9</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion6')">
+        <span class="cancion-numero">06</span>
+        <span class="cancion-titulo">Mirror</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion7')">
+        <span class="cancion-numero">07</span>
+        <span class="cancion-titulo">Grow Up</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion8')">
+        <span class="cancion-numero">08</span>
+        <span class="cancion-titulo">My Pace</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion9')">
+        <span class="cancion-numero">09</span>
+        <span class="cancion-titulo">Voices</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion10')">
+        <span class="cancion-numero">10</span>
+        <span class="cancion-titulo">Question</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion11')">
+        <span class="cancion-numero">11</span>
+        <span class="cancion-titulo">M.I.A.</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion12')">
+        <span class="cancion-numero">12</span>
+        <span class="cancion-titulo">Awkward Silence</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion13')">
+        <span class="cancion-numero">13</span>
+        <span class="cancion-titulo">I am YOU</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion14')">
+        <span class="cancion-numero">14</span>
+        <span class="cancion-titulo">Get Cool</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion15')">
+        <span class="cancion-numero">15</span>
+        <span class="cancion-titulo">MIROH</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion16')">
+        <span class="cancion-numero">16</span>
+        <span class="cancion-titulo">Victory Song</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion17')">
+        <span class="cancion-numero">17</span>
+        <span class="cancion-titulo">Boxer</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion18')">
+        <span class="cancion-numero">18</span>
+        <span class="cancion-titulo">Chronosaurus</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion19')">
+        <span class="cancion-numero">19</span>
+        <span class="cancion-titulo">19</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion20')">
+        <span class="cancion-numero">20</span>
+        <span class="cancion-titulo">Side Effects</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion21')">
+        <span class="cancion-numero">21</span>
+        <span class="cancion-titulo">TMT</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion22')">
+        <span class="cancion-numero">22</span>
+        <span class="cancion-titulo">Double Knot</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion23')">
+        <span class="cancion-numero">23</span>
+        <span class="cancion-titulo">Levanter</span>
+      </div>
+
+      <div class="cancion" onclick="mostrarCancion('cancion24')">
+        <span class="cancion-numero">24</span>
+        <span class="cancion-titulo">Astronaut</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion1">
+    <h3>Hellevator</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4iNXUjXMr6rVJxH7a7yvGq" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion2">
+    <h3>BEWARE</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4xvA5uuQrpdGXoO2Mv72Kb" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion3">
+    <h3>Spread My Wings</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0cYKULL0oKenKk6IkubNUn" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion4">
+    <h3>YAYAYA</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/289yMKn2spa548pE3u7oPc" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion5">
+    <h3>District 9</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/430IfeGHWJxnZOkhBYACt9" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion6">
+    <h3>Mirror</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6War9Nidwyd881TDnaKWV8" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion7">
+    <h3>Grow Up</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2XwBhQ6GqXa27dh8ELQOPE" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion8">
+    <h3>My Pace</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4yJUQqcnYkDafFzguSbZAl" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion9">
+    <h3>Voices</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3zutAkkwy9Ucd9l4H4EReH" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion10">
+    <h3>Question</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2vfgmmnUDkZNs75AJm7lev" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion11">
+    <h3>M.I.A.</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4qB1r2kVuMjWhnHLk6N9m7" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion12">
+    <h3>Awkward Silence</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2mBtKEUCZVh9BTDhlj5OiW" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion13">
+    <h3>I am YOU</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6ZRkZgq3o9ouLJTELktXmL" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion14">
+    <h3>Get Cool</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0uUOYmOu7V6v18XLkVtjDF" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion15">
+    <h3>MIROH</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3888prAY7qaqRx1vjQZSdI" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion16">
+    <h3>Victory Song</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1StYAeSCACp9ZlaJ4uxAf3" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion17">
+    <h3>Boxer</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/09i5WtpyEswhWwzmucaAVw" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion18">
+    <h3>Chronosaurus</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/58epKNTOOt4RDWObkR9e43" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion19">
+    <h3>19</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4FIEtn5MqtRyAHpPJDsDkj" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion20">
+    <h3>Side Effects</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/39doHPm8Vsicb2kuD0weyZ" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion21">
+    <h3>TMT</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7g2BHf27dzC61uSW3s4G0F" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion22">
+    <h3>Double Knot</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1Sftw4WKhFJGv7qQXlse4Y" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion23">
+    <h3>Levanter</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4obrd9niIX70q5At9HURLd" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+  <div class="letra-panel" id="cancion24">
+    <h3>Astronaut</h3>
+    <div class="spotify">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4TXHE0TVqmAMmCRfGurb15" width="100%" height="80" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+
+
+  <!-- INFO GENERAL -->
+  <div class="info-general">
+    <h2>About this album</h2>
+    <p>SKZ2020 is the first compilation album by Stray Kids. It was released in Japan on March 18, 2020 and includes re-recorded versions of songs from their pre-debut Mixtape to Clé : LEVANTER, sung by the eight-member line-up.</p>
+  </div>
+
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="cerrarFoto()">
+    <span class="lightbox-cerrar" onclick="cerrarFoto()">✕</span>
+    <img id="lightbox-img" src="" alt="foto ampliada">
+  </div>
+
+  <script>
+    function mostrarCancion(id) {
+      document.querySelectorAll('.letra-panel').forEach(panel => {
+        panel.classList.remove('activo');
+      });
+      document.getElementById(id).classList.add('activo');
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function abrirFoto(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('activo');
+    }
+
+    function cerrarFoto() {
+      document.getElementById('lightbox').classList.remove('activo');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') cerrarFoto();
+    });
+  </script>
+
+</body>
+</html>

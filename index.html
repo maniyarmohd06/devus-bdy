@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stray Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --skz-red: #ff1e27;
+      --skz-cyan: #00f0ff;
+      --skz-dark: #0a0a0c;
+      --skz-panel: #141418;
+      --skz-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #111;
+    }
+
+    /* 1. BLAST-DOOR INTRO CURTAIN */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      flex: 1;
+      background: var(--skz-dark);
+      transition: transform 0.9s cubic-bezier(0.86, 0, 0.07, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .curtain-top {
+      border-bottom: 2px solid var(--skz-red);
+      align-items: flex-end;
+      padding-bottom: 10px;
+    }
+
+    .curtain-bottom {
+      border-top: 2px solid var(--skz-red);
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+
+    .curtain-text {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: white;
+      letter-spacing: 12px;
+      animation: pulseFlash 0.4s infinite alternate;
+    }
+
+    .curtain-bottom .curtain-text {
+      color: var(--skz-red);
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      letter-spacing: 8px;
+    }
+
+    body.loaded .curtain-top {
+      transform: translateY(-100%);
+    }
+
+    body.loaded .curtain-bottom {
+      transform: translateY(100%);
+    }
+
+    @keyframes pulseFlash {
+      0% { opacity: 0.4; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* 2. INTERACTIVE HERO STAGE */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--skz-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      user-select: none;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -40px;
+      background-image: url("imagenes/actual-heropic.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: contrast(1.15) brightness(0.65);
+      transform: scale(1.06);
+      transition: transform 0.15s ease-out;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.85) 100%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.15) 0px,
+          rgba(0, 0, 0, 0.15) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: rgba(255, 255, 255, 0.5);
+      border-style: solid;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hud-tl { top: 30px; left: 30px; border-width: 3px 0 0 3px; }
+    .hud-tr { top: 30px; right: 30px; border-width: 3px 3px 0 0; }
+    .hud-bl { bottom: 30px; left: 30px; border-width: 0 0 3px 3px; }
+    .hud-br { bottom: 30px; right: 30px; border-width: 0 3px 3px 0; }
+
+    .hud-tag {
+      position: absolute;
+      top: 34px;
+      left: 85px;
+      z-index: 3;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 4px;
+      font-size: 1rem;
+      color: var(--skz-red);
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.15s ease-out;
+    }
+
+    .glitch-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(5rem, 15vw, 11rem);
+      line-height: 0.9;
+      letter-spacing: 8px;
+      position: relative;
+      color: #fff;
+      text-transform: uppercase;
+      cursor: crosshair;
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+    }
+
+    .glitch-title::before {
+      color: var(--skz-red);
+      z-index: -1;
+      animation: glitch-anim-1 3s infinite linear alternate-reverse;
+    }
+
+    .glitch-title::after {
+      color: var(--skz-cyan);
+      z-index: -2;
+      animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+    }
+
+    .glitch-title:hover::before {
+      animation: glitch-anim-1 0.3s infinite linear alternate-reverse;
+    }
+
+    .glitch-title:hover::after {
+      animation: glitch-anim-2 0.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 90% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      92% { clip-path: inset(20% 0 50% 0); transform: translate(-6px, 2px); }
+      94% { clip-path: inset(60% 0 10% 0); transform: translate(6px, -2px); }
+      96% { clip-path: inset(40% 0 30% 0); transform: translate(-4px, 0); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 88% { clip-path: inset(0 0 0 0); transform: translate(0); }
+      90% { clip-path: inset(10% 0 70% 0); transform: translate(6px, -2px); }
+      93% { clip-path: inset(50% 0 20% 0); transform: translate(-6px, 2px); }
+      97% { clip-path: inset(80% 0 5% 0); transform: translate(4px, 0); }
+      100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    }
+
+    .hero-korean {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: 14px;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: bold;
+    }
+
+    .step-out-btn {
+      margin-top: 40px;
+      padding: 14px 38px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: white;
+      background: transparent;
+      border: 2px solid var(--skz-red);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+
+    .step-out-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--skz-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: -1;
+    }
+
+    .step-out-btn:hover {
+      box-shadow: 0 0 25px rgba(255, 30, 39, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .step-out-btn:hover::before {
+      transform: scaleX(1);
+    }
+
+    .equalizer {
+      position: absolute;
+      bottom: 35px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 30px;
+    }
+
+    .equalizer span {
+      display: block;
+      width: 4px;
+      background: var(--skz-red);
+      animation: eqBounce 1s ease-in-out infinite;
+    }
+
+    .equalizer span:nth-child(1) { height: 12px; animation-delay: 0.1s; }
+    .equalizer span:nth-child(2) { height: 26px; animation-delay: 0.3s; }
+    .equalizer span:nth-child(3) { height: 18px; animation-delay: 0.5s; }
+    .equalizer span:nth-child(4) { height: 30px; animation-delay: 0.2s; }
+    .equalizer span:nth-child(5) { height: 14px; animation-delay: 0.4s; }
+    .equalizer span:nth-child(6) { height: 24px; animation-delay: 0.15s; }
+    .equalizer span:nth-child(7) { height: 10px; animation-delay: 0.35s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* SHARED SECTION HEADERS */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #111;
+      padding-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--skz-red);
+      letter-spacing: 3px;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    /* SECCIÓN DE INFO */
+    .contenido {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding: 64px 40px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .video {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .video iframe {
+      width: 100%;
+      height: 315px;
+      border-radius: 10px;
+    }
+
+    .texto {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .texto h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .texto p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      color: #333;
+    }
+
+    /* DISCOGRAFÍA UPGRADE */
+    .discografia {
+      padding: 64px 40px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 8px 18px;
+      border: 1.5px solid #111;
+      background: transparent;
+      color: #111;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--skz-dark);
+      color: #fff;
+      border-color: var(--skz-dark);
+    }
+
+    .filter-btn.active {
+      box-shadow: inset 0 -3px 0 var(--skz-red);
+    }
+
+    .album-spotlight {
+      background: var(--skz-dark);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-left: 5px solid var(--skz-red);
+    }
+
+    .spotlight-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .spotlight-cover {
+      width: 88px;
+      height: 88px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--skz-border);
+    }
+
+    .spotlight-era {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--skz-cyan);
+      letter-spacing: 2.5px;
+      font-size: 0.95rem;
+    }
+
+    .spotlight-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      margin: 2px 0 6px;
+    }
+
+    .spotlight-hint {
+      font-size: 0.88rem;
+      color: #bbb;
+    }
+
+    .albums {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 20px;
+    }
+
+    .album-card {
+      position: relative;
+      background: #f7f7f9;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #e5e5ea;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      border-color: var(--skz-red);
+    }
+
+    .album-card.selected {
+      border-color: var(--skz-red);
+      box-shadow: 0 0 0 2px rgba(255, 30, 39, 0.25);
+    }
+
+    .album-card.hidden-era {
+      display: none;
+    }
+
+    .album-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .album-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .album-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .album-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(10, 10, 12, 0.82);
+      color: #fff;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .album-meta {
+      margin-top: 10px;
+    }
+
+    .album-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: #111;
+      line-height: 1.15;
+    }
+
+    /* MEMBERS UPGRADE */
+    .members {
+      padding: 64px 40px 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .member-dossier {
+      background: linear-gradient(135deg, #0d0d10 0%, #1b1b22 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid var(--skz-border);
+    }
+
+    .dossier-avatar {
+      width: 110px;
+      height: 135px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 2px solid var(--skz-red);
+    }
+
+    .dossier-num {
+      font-family: "Bebas Neue", sans-serif;
+      color: var(--skz-red);
+      letter-spacing: 3px;
+      font-size: 1rem;
+    }
+
+    .dossier-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+      line-height: 1;
+      margin: 2px 0 8px;
+    }
+
+    .dossier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dossier-pill {
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f3f3f6;
+    }
+
+    .dossier-quote {
+      font-size: 0.95rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .member-card {
+      background: #111115;
+      color: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .member-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--skz-cyan);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    .member-card.active-member {
+      border-color: var(--skz-red);
+      box-shadow: 0 0 0 2px rgba(255, 30, 39, 0.35);
+    }
+
+    .member-photo-box {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+    }
+
+    .member-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .member-card:hover .member-photo-box img {
+      transform: scale(1.05);
+    }
+
+    .member-index {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      background: rgba(10, 10, 12, 0.78);
+      color: var(--skz-red);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .member-info {
+      padding: 14px 16px;
+    }
+
+    .member-name {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 1.5px;
+      line-height: 1;
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      color: #b5b5c0;
+      margin-top: 4px;
+    }
+
+    /* NEXT PAGE CTA AT THE END */
+    .next-page-wrap {
+      max-width: 1140px;
+      margin: 48px auto 0;
+      padding: 0 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .next-page-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 4px;
+      padding: 16px 44px;
+      background: var(--skz-dark);
+      color: #fff;
+      border: 2px solid var(--skz-red);
+      border-radius: 6px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .next-page-btn:hover {
+      background: var(--skz-red);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(255, 30, 39, 0.35);
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 48px;
+      padding: 40px;
+      background: #222;
+      color: white;
+      text-align: center;
+    }
+
+    .footer p {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 24px;
+    }
+
+    .red {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .red:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    .red img {
+      width: 32px;
+      height: 32px;
+      filter: brightness(0) invert(1);
+    }
+
+    .red span {
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem !important;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 720px) {
+      .member-dossier {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .dossier-avatar {
+        margin: 0 auto;
+      }
+
+      .dossier-tags {
+        justify-content: center;
+      }
+
+      .contenido,
+      .discografia,
+      .members,
+      .next-page-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BLAST-DOOR INTRO CURTAIN -->
+  <div class="intro-curtain" id="introCurtain">
+    <div class="curtain-panel curtain-top">
+      <div class="curtain-text" id="curtainWord">스트레이 키즈</div>
+    </div>
+    <div class="curtain-panel curtain-bottom">
+      <div class="curtain-text">EVERYWHERE ALL AROUND THE WORLD</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="heroStage">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- HUD Frame -->
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+    <div class="hud-tag">REC // JYP ENT. 0325</div>
+
+    <!-- Centerpiece -->
+    <div class="hero-center" id="heroContent">
+      <h1 class="glitch-title" data-text="STRAY KIDS">STRAY KIDS</h1>
+      <p class="hero-korean">스트레이 키즈</p>
+      <button class="step-out-btn" id="stepOutBtn">STEP OUT &rarr;</button>
+    </div>
+
+    <!-- Live Equalizer -->
+    <div class="equalizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- INFO -->
+  <section class="contenido" id="about">
+    <div class="video">
+     
+      
+  </section>
+
+  <!-- DISCOGRAFÍA -->
+  <section class="discografia" id="discography">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">SOUND ARCHIVE // CATALOG</div>
+        <h2 class="section-title">Discography</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter discography by era">
+        <button class="filter-btn active" data-filter="all">ALL RELEASES</button>
+        <button class="filter-btn" data-filter="recent">RECENT &amp; STUDIO</button>
+        <button class="filter-btn" data-filter="cle-mixtape">CLÉ &amp; MIXTAPES</button>
+      </div>
+    </div>
+
+    <!-- Interactive Release Spotlight -->
+    <div class="album-spotlight" id="albumSpotlight">
+      <div class="spotlight-left">
+        <img src="imagenes/doit.jpg" alt="Do it" class="spotlight-cover" id="spotlightCover">
+        <div>
+          <div class="spotlight-era" id="spotlightEra">SELECTED RELEASE // RECENT &amp; STUDIO</div>
+          <div class="spotlight-name" id="spotlightName">Do it</div>
+          <p class="spotlight-hint" id="spotlightHint">Click any release card below to preview it here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="albums" id="albumsGrid">
+      <div class="album-card selected" data-era="recent" data-title="Do it" data-img="imagenes/doit.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/doit.jpg" alt="Do it">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Do it</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Karma" data-img="imagenes/karma.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/karma.jpg" alt="Karma">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Karma</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Hollow" data-img="imagenes/hollow.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/hollow.jpg" alt="Hollow">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Hollow</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Hop" data-img="imagenes/hop1.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/hop1.jpg" alt="Hop">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Hop</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Giant" data-img="imagenes/giant.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/giant.jpg" alt="Giant">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Giant</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Slash" data-img="imagenes/slash.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/slash.jpg" alt="Slash">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Slash</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Ate" data-img="imagenes/ate.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/ate.jpg" alt="Ate">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Ate</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Rock-Star" data-img="imagenes/star.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/star.jpg" alt="Rock-Star">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Rock-Star</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="5 Star" data-img="imagenes/5-star.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/5-star.jpg" alt="5 Star">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">5 Star</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="SKZ-REPLAY" data-img="imagenes/SKZ-REPLAY.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/SKZ-REPLAY.jpg" alt="SKZ-REPLAY">
+          <span class="album-badge">SPECIAL</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">SKZ-REPLAY</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Maxident" data-img="imagenes/maxident.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/maxident.jpg" alt="Maxident">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Maxident</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Mixtape Time Out" data-img="imagenes/Mixtape Time Out.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/Mixtape Time Out.jpg" alt="Mixtape Time Out">
+          <span class="album-badge">MIXTAPE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Mixtape Time Out</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="ODDINARY" data-img="imagenes/ODDINARY.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/ODDINARY.jpg" alt="ODDINARY">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">ODDINARY</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="SKZ 2021" data-img="imagenes/2021.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/2021.jpg" alt="SKZ 2021">
+          <span class="album-badge">COMPILATION</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">SKZ 2021</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="Christmas EveL" data-img="imagenes/evel.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/evel.jpg" alt="Christmas EveL">
+          <span class="album-badge">SPECIAL</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Christmas EveL</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="NOEASY" data-img="imagenes/noeasy.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/noeasy.jpg" alt="NOEASY">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">NOEASY</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Mixtape : 애" data-img="imagenes/mixtape oh.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/mixtape oh.jpg" alt="Mixtape : 애">
+          <span class="album-badge">MIXTAPE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Mixtape : 애</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="All In" data-img="imagenes/all in.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/all in.jpg" alt="All In">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">All In</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="IN LIFE" data-img="imagenes/in.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/in.jpg" alt="IN LIFE">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">IN LIFE</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="GO LIVE" data-img="imagenes/go.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/go.jpg" alt="GO LIVE">
+          <span class="album-badge">STUDIO / ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">GO LIVE</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="recent" data-title="TOP" data-img="imagenes/top.jpg" data-era-label="RECENT &amp; STUDIO">
+        <div class="album-img-wrap">
+          <img src="imagenes/top.jpg" alt="TOP">
+          <span class="album-badge">SINGLE / OST</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">TOP</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Mixtape 바보라도 알아" data-img="imagenes/Mixtape 바보라도 알아.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/Mixtape 바보라도 알아.jpg" alt="Mixtape 바보라도 알아">
+          <span class="album-badge">MIXTAPE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Mixtape 바보라도 알아</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="SKZ-2020" data-img="imagenes/skz2020.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/skz2020.jpg" alt="SKZ-2020">
+          <span class="album-badge">COMPILATION</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">SKZ-2020</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Step Out of Clé" data-img="imagenes/Step Out of Clé.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/Step Out of Clé.jpg" alt="Step Out of Clé">
+          <span class="album-badge">CLÉ ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Step Out of Clé</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Mixtape Gone Days" data-img="imagenes/mixtape gone days.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/mixtape gone days.jpg" alt="Mixtape Gone Days">
+          <span class="album-badge">MIXTAPE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Mixtape Gone Days</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Clé LEVANTER" data-img="imagenes/'Clé LEVANTER.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/'Clé LEVANTER.jpg" alt="Clé LEVANTER">
+          <span class="album-badge">CLÉ ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Clé LEVANTER</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Double Knot" data-img="imagenes/Double_Knot.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/Double_Knot.jpg" alt="Double Knot">
+          <span class="album-badge">CLÉ ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Double Knot</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Clé 2 : Yellow_Wood" data-img="imagenes/clé 2 Yellow_Wood.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/clé 2 Yellow_Wood.jpg" alt="Clé 2 : Yellow_Wood">
+          <span class="album-badge">CLÉ ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Clé 2 : Yellow_Wood</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Clé 1 : MIROH" data-img="imagenes/clé 1 MIROH.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/clé 1 MIROH.jpg" alt="Clé 1 : MIROH">
+          <span class="album-badge">CLÉ ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Clé 1 : MIROH</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="I AM YOU" data-img="imagenes/I_am_YOU.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/I_am_YOU.jpg" alt="I am YOU">
+          <span class="album-badge">I AM ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">I AM YOU</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="I AM WHO" data-img="imagenes/I_am_WHO.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/I_am_WHO.jpg" alt="I am WHO">
+          <span class="album-badge">I AM ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">I AM WHO</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="I AM NOT" data-img="imagenes/I_am_NOT.jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/I_am_NOT.jpg" alt="I am NOT">
+          <span class="album-badge">I AM ERA</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">I AM NOT</div>
+        </div>
+      </div>
+
+      <div class="album-card" data-era="cle-mixtape" data-title="Mixtape (1)" data-img="imagenes/Mixtape(1).jpg" data-era-label="CLÉ &amp; MIXTAPES">
+        <div class="album-img-wrap">
+          <img src="imagenes/Mixtape(1).jpg" alt="Mixtape (1)">
+          <span class="album-badge">MIXTAPE</span>
+        </div>
+        <div class="album-meta">
+          <div class="album-title">Mixtape (1)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="members" id="members">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">LINEUP // 8 MEMBERS</div>
+        <h2 class="section-title">Members</h2>
+      </div>
+    </div>
+
+    <!-- Interactive Member Dossier -->
+    <div class="member-dossier" id="memberDossier">
+      <img src="imagenes/chanid.jpg" alt="Bang Chan" class="dossier-avatar" id="dossierAvatar">
+      <div>
+        <div class="dossier-num" id="dossierNum">MEMBER // 01</div>
+        <div class="dossier-name" id="dossierName">Bang Chan</div>
+        <div class="dossier-tags">
+          <span class="dossier-pill" id="dossierRole">Leader · 3RACHA</span>
+          <span class="dossier-pill" id="dossierUnit">Producer / Vocal / Rap</span>
+        </div>
+        <p class="dossier-quote" id="dossierQuote">Select any member card below to switch their dossier preview.</p>
+      </div>
+    </div>
+
+    <div class="members-grid" id="membersGrid">
+      <div class="member-card active-member" data-num="01" data-name="Bang Chan" data-role="Leader · 3RACHA" data-unit="Producer / Vocal / Rap" data-img="imagenes/chanid.jpg" data-quote="Founding producer of 3RACHA and Stray Kids' steady captain from day one.">
+        <div class="member-photo-box">
+          <img src="imagenes/chanid.jpg" alt="Bang Chan">
+          <span class="member-index">01</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Bang Chan</div>
+          <div class="member-role">Leader · 3RACHA</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="02" data-name="Lee Know" data-role="Dancer · Vocalist" data-unit="Dance Racha" data-img="imagenes/leeid.jpg" data-quote="Sharp choreography, deadpan humor, and effortless stage control.">
+        <div class="member-photo-box">
+          <img src="imagenes/leeid.jpg" alt="Lee Know">
+          <span class="member-index">02</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Lee Know</div>
+          <div class="member-role">Dancer · Vocalist</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="03" data-name="Changbin" data-role="Rapper · 3RACHA" data-unit="Main Rapper / Producer" data-img="imagenes/binid.jpg" data-quote="Rapid-fire delivery, heavy-hitting bars, and core songwriting in 3RACHA.">
+        <div class="member-photo-box">
+          <img src="imagenes/binid.jpg" alt="Chang Bin">
+          <span class="member-index">03</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Chang Bin</div>
+          <div class="member-role">Rapper · 3RACHA</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="04" data-name="Hyunjin" data-role="Dancer · Rapper" data-unit="Dance Racha" data-img="imagenes/hyunid.jpg" data-quote="Expressive movement, dramatic stage presence, and visual flair.">
+        <div class="member-photo-box">
+          <img src="imagenes/hyunid.jpg" alt="Hyunjin">
+          <span class="member-index">04</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Hyunjin</div>
+          <div class="member-role">Dancer · Rapper</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="05" data-name="Han" data-role="All-Rounder · 3RACHA" data-unit="Rap / Vocal / Producer" data-img="imagenes/hanid.jpg" data-quote="Versatile lyricist and songwriter able to jump seamlessly between rap and high vocals.">
+        <div class="member-photo-box">
+          <img src="imagenes/hanid.jpg" alt="Han">
+          <span class="member-index">05</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Han</div>
+          <div class="member-role">All-Rounder · 3RACHA</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="06" data-name="Felix" data-role="Dancer · Rapper" data-unit="Dance Racha" data-img="imagenes/felixid.jpg" data-quote="Signature deep bass voice paired with dynamic, high-impact performance.">
+        <div class="member-photo-box">
+          <img src="imagenes/felixid.jpg" alt="Felix">
+          <span class="member-index">06</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Felix</div>
+          <div class="member-role">Dancer · Rapper</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="07" data-name="Seungmin" data-role="Vocalist" data-unit="Main / Lead Vocal" data-img="imagenes/seungid.jpg" data-quote="Clean, emotional vocal tone that anchors hooks, bridges, and ballads.">
+        <div class="member-photo-box">
+          <img src="imagenes/seungid.jpg" alt="Seungmin">
+          <span class="member-index">07</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">Seungmin</div>
+          <div class="member-role">Vocalist</div>
+        </div>
+      </div>
+
+      <div class="member-card" data-num="08" data-name="I.N" data-role="Vocalist · Maknae" data-unit="Vocal / Youngest" data-img="imagenes/inid.jpg" data-quote="Distinctive vocal color, bright charm, and growing stage confidence.">
+        <div class="member-photo-box">
+          <img src="imagenes/inid.jpg" alt="IN">
+          <span class="member-index">08</span>
+        </div>
+        <div class="member-info">
+          <div class="member-name">IN</div>
+          <div class="member-role">Vocalist · Maknae</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT PAGE BUTTON -->
+  <div class="next-page-wrap">
+    <a href="index2.html" class="next-page-btn">NEXT PAGE &rarr;</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    
+  </footer>
+
+  <script>
+    // 1. Kinetic Intro Sequence
+    window.addEventListener("DOMContentLoaded", () => {
+      const wordEl = document.getElementById("curtainWord");
+      const sequence = ["스트레이 키즈", "STEP OUT!", "STRAY KIDS"];
+      let step = 0;
+
+      const interval = setInterval(() => {
+        step++;
+        if (step < sequence.length) {
+          wordEl.textContent = sequence[step];
+        } else {
+          clearInterval(interval);
+          setTimeout(() => {
+            document.body.classList.add("loaded");
+          }, 250);
+        }
+      }, 320);
+    });
+
+    // 2. Interactive 3D Mouse Parallax
+    const heroStage = document.getElementById("heroStage");
+    const heroBg = document.getElementById("heroBg");
+    const heroContent = document.getElementById("heroContent");
+
+    heroStage.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      heroBg.style.transform = `translate(${-x * 22}px, ${-y * 22}px) scale(1.06)`;
+      heroContent.style.transform = `translate(${x * 12}px, ${y * 12}px)`;
+    });
+
+    heroStage.addEventListener("mouseleave", () => {
+      heroBg.style.transform = "translate(0px, 0px) scale(1.06)";
+      heroContent.style.transform = "translate(0px, 0px)";
+    });
+
+    // 3. Smooth Launch into Main Content
+    document.getElementById("stepOutBtn").addEventListener("click", () => {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 4. Discography Era Filter & Spotlight
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const albumCards = document.querySelectorAll(".album-card");
+    const spotlightCover = document.getElementById("spotlightCover");
+    const spotlightEra = document.getElementById("spotlightEra");
+    const spotlightName = document.getElementById("spotlightName");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        albumCards.forEach((card) => {
+          const era = card.dataset.era;
+          const matches = filter === "all" || era === filter;
+          card.classList.toggle("hidden-era", !matches);
+        });
+      });
+    });
+
+    albumCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        albumCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+
+        spotlightCover.src = card.dataset.img;
+        spotlightCover.alt = card.dataset.title;
+        spotlightEra.textContent = `SELECTED RELEASE // ${card.dataset.eraLabel}`;
+        spotlightName.textContent = card.dataset.title;
+      });
+    });
+
+    // 5. Member Dossier Switcher
+    const memberCards = document.querySelectorAll(".member-card");
+    const dossierAvatar = document.getElementById("dossierAvatar");
+    const dossierNum = document.getElementById("dossierNum");
+    const dossierName = document.getElementById("dossierName");
+    const dossierRole = document.getElementById("dossierRole");
+    const dossierUnit = document.getElementById("dossierUnit");
+    const dossierQuote = document.getElementById("dossierQuote");
+
+    memberCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        memberCards.forEach((c) => c.classList.remove("active-member"));
+        card.classList.add("active-member");
+
+        dossierAvatar.src = card.dataset.img;
+        dossierAvatar.alt = card.dataset.name;
+        dossierNum.textContent = `MEMBER // ${card.dataset.num}`;
+        dossierName.textContent = card.dataset.name;
+        dossierRole.textContent = card.dataset.role;
+        dossierUnit.textContent = card.dataset.unit;
+        dossierQuote.textContent = card.dataset.quote;
+      });
+    });
+  </script>
+
+</body>
+</html>
